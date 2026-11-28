@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useNotes } from "./provider";
-import { searchNotes, wikiLinks } from "./model";
+import { normalizeWikiTitle, searchNotes, wikiLinks } from "./model";
 import { usePreferences } from "@/components/preferences";
 import { EmptyState, Modal, PageTitle } from "@/components/ui";
 export function NoteEditor() {
@@ -32,12 +32,13 @@ export function NoteEditor() {
     ? data.notes.find((n) => n.id === requestedId)
     : data.notes[0];
   const notes = searchNotes(data.notes, query);
+  const noteWikiTitle = note ? normalizeWikiTitle(note.title) : "";
   const backlinks = note
     ? data.notes.filter(
         (n) =>
           n.id !== note.id &&
           wikiLinks(n.content).some(
-            (title) => title.toLowerCase() === note.title.toLowerCase(),
+            (title) => normalizeWikiTitle(title) === noteWikiTitle,
           ),
       )
     : [];

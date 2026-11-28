@@ -19,7 +19,7 @@ describe("knowledge model", () => {
       title: "Alpha",
       content: "[[BETA]] [[Alpha]] [[Missing]]",
     };
-    const b = { ...a, id: "b", title: "Beta", content: "" };
+    const b = { ...a, id: "b", title: "  Beta  ", content: "" };
     expect(getConnections([a, b])).toEqual([{ source: "a", target: "b" }]);
   });
   it("searches content, tags, and Persian text", () => {

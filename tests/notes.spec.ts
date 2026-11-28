@@ -68,6 +68,23 @@ test("create, edit, link, search, favorite, reload, and delete a note", async ({
     .fill("A portfolio thought");
   await expect(page.locator(".note-card")).toHaveCount(0);
 });
+test("a wiki preview opens an existing note whose title has surrounding spaces", async ({
+  page,
+}) => {
+  await page.goto("/dashboard/notes?id=creative");
+  const title = page.getByRole("textbox", { name: "Note title", exact: true });
+  await expect(title).toHaveValue("Creative process");
+  await title.fill("  Creative process  ");
+
+  await page.goto("/dashboard/notes?id=welcome");
+  await page
+    .locator(".markdown")
+    .getByRole("link", { name: "Creative process", exact: true })
+    .click();
+  await expect(page).toHaveURL(/id=creative$/);
+  await expect(title).toHaveValue("  Creative process  ");
+});
+
 test("graph nodes and command search navigate to the selected note", async ({
   page,
 }) => {
