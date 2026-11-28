@@ -25,12 +25,14 @@ export function wikiLinks(content: string) {
     ),
   ];
 }
+export function normalizeWikiTitle(title: string) {
+  return title.trim().toLocaleLowerCase();
+}
 export function getConnections(notes: Note[]) {
   return notes.flatMap((note) =>
     wikiLinks(note.content).flatMap((title) => {
-      const target = notes.find(
-        (n) => n.title.trim().toLocaleLowerCase() === title.toLocaleLowerCase(),
-      );
+      const key = normalizeWikiTitle(title);
+      const target = notes.find((n) => normalizeWikiTitle(n.title) === key);
       return target && target.id !== note.id
         ? [{ source: note.id, target: target.id }]
         : [];

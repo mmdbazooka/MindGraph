@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useRouter } from "next/navigation";
 import { useNotes } from "./provider";
+import { normalizeWikiTitle } from "./model";
 import { usePreferences } from "@/components/preferences";
 export function MarkdownPreview({ content }: { content: string }) {
   const { data, createNote } = useNotes();
@@ -23,8 +24,9 @@ export function MarkdownPreview({ content }: { content: string }) {
                 if (href?.startsWith("#wiki:")) {
                   e.preventDefault();
                   const title = decodeURIComponent(href.slice(6));
+                  const key = normalizeWikiTitle(title);
                   const existing = data.notes.find(
-                    (n) => n.title.toLowerCase() === title.toLowerCase(),
+                    (n) => normalizeWikiTitle(n.title) === key,
                   );
                   const next = existing?.id || createNote(title);
                   router.push("/dashboard/notes?id=" + next);
